@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auto Fetch Test</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background: #f3f4f6;
+        }
+        #results {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            white-space: pre-wrap;
+        }
+        #loading {
+            margin-top: 15px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Auto-Fetching Data</h1>
+
+    <div id="loading">Loading...</div>
+    <div id="results"></div>
+
+    <script>
+        const results = document.getElementById("results");
+        const loading = document.getElementById("loading");
+
+        // Auto-fetch on page load
+        window.addEventListener("DOMContentLoaded", () => {
+            fetch("/api/data")
+                .then(res => res.json())
+                .then(data => {
+                    loading.style.display = "none";
+                    results.textContent = JSON.stringify(data, null, 2);
+                })
+                .catch(err => {
+                    loading.textContent = "Error: " + err;
+                });
+        });
+    </script>
+</body>
+</html>

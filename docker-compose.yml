@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  # Application
+  api-service:
+    build:
+      context: ./docker/api
+      dockerfile: Dockerfile
+    container_name: api-service
+    ports:
+      - "3000:3000"
+  # Nginx
+  nginx-service:
+    build:
+      context: ./docker/frontend
+      dockerfile: Dockerfile
+    container_name: nginx-service
+    ports: 
+      - "8080:80"
+    depends_on:
+      - api-service

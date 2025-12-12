@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gke-3tier-demo
+  labels:
+    name: gke-3tier-demo
+    environment: development

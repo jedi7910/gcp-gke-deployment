@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-service
+  namespace: gke-3tier-demo
+  labels:
+    app: gke-3tier-frontend
+spec:
+  type: LoadBalancer
+  selector:
+    app: gke-3tier-frontend  # Routes to pods with this label!
+  ports:
+  - name: http
+    protocol: TCP
+    port: 80        # Service listens on port 80
+    targetPort: 80  # Forwards to container port 80
