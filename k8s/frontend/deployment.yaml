@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
       - name: gke-3tier-frontend
-        image: us-central1-docker.pkg.dev/centering-aegis-478520-d4/docker-repo/frontend-service:v1
+        image: us-central1-docker.pkg.dev/centering-aegis-478520-d4/docker-repo/frontend-service:v2
         imagePullPolicy: Always
         
         ports:

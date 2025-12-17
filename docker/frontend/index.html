@@ -38,7 +38,7 @@
 
         // Auto-fetch on page load
         window.addEventListener("DOMContentLoaded", () => {
-            fetch("/api/data")
+            fetch("/api/items")
                 .then(res => res.json())
                 .then(data => {
                     loading.style.display = "none";

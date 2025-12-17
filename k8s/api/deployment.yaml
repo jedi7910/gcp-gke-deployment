@@ -22,13 +22,20 @@ spec:
     spec:
       containers:
       - name: gke-3tier-api
-        image: us-central1-docker.pkg.dev/centering-aegis-478520-d4/docker-repo/api-service:v1
+        image: us-central1-docker.pkg.dev/centering-aegis-478520-d4/docker-repo/api-service:v2
         imagePullPolicy: Always
         
         ports:
         - name: http
           containerPort: 3000
           protocol: TCP
+
+        # Environment variables from ConfigMap
+        envFrom:
+          - configMapRef:
+              name: gke-api-config
+          - secretRef:
+              name: gke-api-secrets
 
         # Resource Limits
         resources:
